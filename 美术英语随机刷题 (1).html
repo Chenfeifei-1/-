@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美术英语 · 随机刷题</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d12;--panel:#141821;--panel2:#1b2230;--line:#293244;--text:#edf1f7;--muted:#8994a7;--accent:#a78bfa;--good:#4ade80;--bad:#fb7185;--gold:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#25203b 0%,#0b0d12 55%);color:var(--text);font-family:Inter,"Microsoft YaHei",system-ui,sans-serif;min-height:100vh}
+.wrap{width:min(100%,960px);margin:0 auto;padding:clamp(12px,3vw,30px);padding-left:max(clamp(12px,3vw,30px),env(safe-area-inset-left));padding-right:max(clamp(12px,3vw,30px),env(safe-area-inset-right))}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}.stat{background:#111620;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.stat small{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.stat strong{font-size:21px;font-variant-numeric:tabular-nums}
+.progress{height:5px;background:#242b38;border-radius:10px;overflow:hidden;margin:0 0 24px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#c4b5fd);transition:width .25s}
+.card{width:100%;min-width:0;background:linear-gradient(145deg,rgba(24,30,42,.98),rgba(17,22,31,.98));border:1px solid #30394b;border-radius:clamp(14px,2vw,22px);padding:clamp(16px,4vw,38px);box-shadow:0 22px 70px #0005;min-height:min(340px,55vh)}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.tag{font-size:12px;color:#c4b5fd;background:#30264d;padding:7px 11px;border-radius:99px}.counter{color:var(--muted);font-size:13px}
+.prompt{font-size:clamp(19px,3vw,25px);line-height:1.8;letter-spacing:.005em;margin:0 0 28px}.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--accent);color:var(--accent);text-align:center;padding:0 8px}
+.options{display:grid;gap:11px}.option{width:100%;text-align:left;border:1px solid #343e50;background:#1a202c;color:var(--text);padding:15px 17px;border-radius:13px;font-size:16px;cursor:pointer;transition:.16s}.option:hover{border-color:#9b83ed;background:#252039;transform:translateY(-1px)}.option:disabled{cursor:default;transform:none}.option.correct{border-color:#2e9e64;background:#123225;color:#9af0bd}.option.wrong{border-color:#bd5267;background:#391d29;color:#ffb4c0}
+.feedback{margin-top:18px;padding:13px 15px;border-radius:12px;font-size:14px;line-height:1.7;display:none}.feedback.good{display:block;background:#10291f;color:#a7f3c5;border:1px solid #245c40}.feedback.bad{display:block;background:#321923;color:#ffc0cb;border:1px solid #713246}
+.trans-original{font-size:clamp(16px,2.2vw,19px);line-height:1.75;color:#f2f0fa;padding:clamp(13px,2.5vw,19px);background:#111722;border:1px solid #30394b;border-radius:14px;margin-bottom:18px}
+textarea{display:block;width:100%;max-width:100%;min-height:clamp(105px,18vh,150px);resize:vertical;background:#0e131c;border:1px solid #394459;border-radius:13px;padding:clamp(11px,2vw,15px);color:var(--text);font:inherit;font-size:15px;line-height:1.7;outline:none}textarea:focus{border-color:var(--accent)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btn{border:1px solid #414b60;background:#222a39;color:var(--text);padding:11px 17px;border-radius:11px;font-size:14px;cursor:pointer}.btn.primary{background:#8b70d6;border-color:#8b70d6;color:white;font-weight:650}.btn:hover{filter:brightness(1.12)}.answer{display:none;margin-top:17px;padding:17px;border-radius:13px;background:#172b25;border:1px solid #2e684b;color:#c0f4d3;line-height:1.8}.answer.show{display:block}
+.end{display:none;text-align:center;padding:48px 20px}.end h2{font-size:32px;margin:0 0 12px}.end p{color:var(--muted);line-height:1.8}.score{font-size:52px;font-weight:750;color:#c4b5fd;margin:18px 0}.hide{display:none!important}
+@media(max-width:640px){
+  .wrap{padding:12px 12px max(18px,env(safe-area-inset-bottom))}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:14px}
+  .stat{min-width:0;padding:10px 9px;border-radius:11px}
+  .stat small{font-size:clamp(10px,2.8vw,12px);white-space:nowrap}
+  .stat strong{font-size:clamp(16px,4.6vw,20px)}
+  .progress{margin-bottom:14px}
+  .meta{margin-bottom:19px;align-items:flex-start}
+  .tag{max-width:70%;line-height:1.4}
+  .counter{font-size:12px;text-align:right}
+  .prompt{font-size:clamp(17px,4.5vw,21px);line-height:1.7;margin-bottom:20px;overflow-wrap:anywhere}
+  .option{font-size:clamp(14px,3.8vw,16px);padding:13px 12px;line-height:1.55;overflow-wrap:anywhere}
+  .feedback{font-size:13px}
+  .actions{display:grid;grid-template-columns:1fr}
+  .btn{width:100%;min-height:44px}
+  .end{padding:32px 8px}
+  .end h2{font-size:clamp(23px,6vw,32px)}
+  .score{font-size:clamp(42px,12vw,52px)}
+}
+@media(max-width:360px){
+  .wrap{padding-left:9px;padding-right:9px}
+  .stats{gap:5px}
+  .stat{padding:9px 7px}
+  .card{padding:14px}
+  .meta{gap:7px}
+  .tag{font-size:11px;padding:6px 8px}
+}
+@media(min-width:900px){
+  .wrap{padding-top:28px}
+  .card{padding:38px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><small>本轮进度</small><strong id="progressText">0 / 0</strong></div>
+    <div class="stat"><small>答对题数</small><strong id="correctText">0</strong></div>
+    <div class="stat"><small>正确率</small><strong id="rateText">—</strong></div>
+  </div>
+  <div class="progress"><i id="progressBar"></i></div>
+  <section class="card" id="quizCard">
+    <div class="meta"><span class="tag" id="typeTag">选词填空</span><span class="counter" id="counter">题目 1</span></div>
+    <div id="choiceArea">
+      <p class="prompt" id="prompt"></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+    <div id="translationArea" class="hide">
+      <div class="trans-original" id="original"></div>
+      <textarea id="translationInput" placeholder="在这里输入中文译文……"></textarea>
+      <div class="actions">
+        <button class="btn primary" id="showAnswer">提交译文 / 查看答案</button>
+        <button class="btn" id="nextTranslation">不会，查看答案</button>
+      </div>
+      <div class="answer" id="translationAnswer"></div>
+    </div>
+  </section>
+  <section class="end" id="endScreen">
+    <div class="tag">ROUND COMPLETED</div>
+    <h2>本轮题目已全部完成</h2>
+    <div class="score" id="finalRate">0%</div>
+    <p id="finalSummary"></p>
+    <button class="btn primary" id="nextRound">开始下一轮</button>
+  </section>
+</div>
+<script>
+const BANK = {"vocab": [["U1", "He deposited a small amount of money toward the ___ of the car.", "purchase"], ["U1", "We know that taste in art is a ___ matter.", "subjective"], ["U1", "The health service has been criticized for being too ___.", "impersonal"], ["U1", "The candidate tried to run away from ___ issues by pretending to be ill.", "controversial"], ["U1", "The start of a new year is a good time to ___ the many achievements of the past.", "reflect on"], ["U1", "Simply add hot water and ___.", "stir"], ["U1", "Our actions are influenced by our ___, will and feelings.", "intellect"], ["U1", "This painting has vivid colours but poor ___.", "composition"], ["U1", "Working with one's head causes a ___ of hunger quite as much as muscular work.", "sensation"], ["U1", "Rodin is the most famous ___ since Michelangelo.", "sculptor"], ["U1", "Art and history ___ in inextricable magic.", "fuse"], ["U1", "His smile ___ his features.", "predominated"], ["U1", "This ___ demonstrated that the world situation could be improved.", "tangibly"], ["U1", "The pieces on view are not grouped around any one theme, but rather ___ superb examples from various periods.", "represent"], ["U1", "Catherine the Great was a ___ of the arts and sciences.", "patron"], ["U1", "The thieves must have deliberately ___ the alarm and hidden inside the house.", "triggered"], ["U4", "To ___ my point, let me tell you a little story.", "illustrate"], ["U4", "The government will soon be taking steps to ___ the conflict.", "confine"], ["U4", "There are some ___ books and my favorite books in the book cabinet.", "fairy tale"], ["U4", "She went on to an art school and is now ___ a book.", "illustrating"], ["U4", "That explanation seems entirely ___ to me.", "plausible"], ["U4", "The beauty of the scene filled us with ___.", "enchantment"], ["U4", "Fitness has now become an important ___ in our lives.", "element"], ["U4", "His constant need to travel served to ___ him from most family activities.", "estrange"], ["U4", "Children's books often ___ farmyard animals as gentle, lovable creatures.", "depict"], ["U4", "You'll need to ___ them of your enthusiasm for the job.", "convince"], ["U4", "Water will easily ___ a cotton dress.", "permeate"], ["U4", "Swallows come in groups at the ___ of spring.", "advent"], ["U4", "The good weather was in ___ contrast to the storms of previous weeks.", "stark"], ["U4", "The ___ that the English do not truly care about their children was often voiced.", "criticism"], ["U4", "Bob and Louise had prepared a ___ meal to thaw out our bodies.", "sumptuous"], ["U4", "Night is the ___ of day.", "counterpart"], ["U5", "She bought a dress ___ with lace and ribbons.", "embellished"], ["U5", "Susan spoke ___ about her works of art.", "eloquently"], ["U5", "The vase was sold cheaply because of a fault in the ___.", "glaze"], ["U5", "The wind ___ from east to north last week.", "shifted"], ["U5", "The country was in a ___ during the strike.", "turmoil"], ["U5", "The tiles on the roof ___ one another.", "overlap"], ["U5", "Decide what you want to do; don't just ___ others.", "imitate"], ["U5", "She drew a row of trees receding into the distance to demonstrate the laws of ___.", "perspective"], ["U5", "The giraffe is ___ by its very long neck.", "characterized"], ["U5", "Prices have not shown much ___ this year.", "variation"], ["U5", "Are you ___ that I'm not telling the truth?", "suggesting"], ["U5", "This evidence ___ my view that he is a spy.", "reinforces"], ["U5", "Our little dinghy was ___ by the big yacht.", "dwarfed"], ["U5", "He prefers drawing the picture with warm ___.", "tones"], ["U5", "The arms and legs are ___ parts of the human body.", "integral"], ["U5", "He showed great ___ for Leonardo.", "reverence"], ["U8", "The Americans are alarmed at this ___.", "prospect"], ["U8", "He had been ___ by the news of the attack on Hector Coyne.", "disturbed"], ["U8", "The clouds ___ and out came the sun.", "fragmented"], ["U8", "The Renaissance masters turned geometry from a craft into the liberal art of ___.", "perspective"], ["U8", "The task requires ___ patience and endurance.", "extraordinary"], ["U8", "The sweltering summer gains numerous poetic and ___ scenes thanks to green.", "picturesque"], ["U8", "Workers in big firms receive a substantial part of their pay ___ bonuses and overtime.", "in the form of"], ["U8", "Cézanne is known for his unique ___ paintings of apples.", "still life"], ["U8", "Those who ___ scientific research and work at it doggedly should be encouraged.", "immerse themselves in"], ["U8", "David Fincher paints from a ___ consisting almost exclusively of grey and mud brown.", "palette"], ["U8", "I could speak their language and ___ their problems because I had been there myself.", "identify with"], ["U8", "She was shut away and ___ to read.", "forbidden"], ["U8", "It was hard to ___ her death after all the support she gave to me and the family.", "come to terms with"], ["U8", "His life has been ___ by an event not of his own making.", "shattered"], ["U8", "She ___ her family by falling in love with a married man.", "scandalized"], ["U8", "Most people hardly ___ seeing why a Van Gogh is a work of genius.", "have difficulty"]], "cloze": [["U1·Guernica", "Guernica is a large oil painting, painted in 1937 by the Spanish artist Pablo Picasso, to ___ the bombing of a small village in northern Spain.", "protest against"], ["U1·Guernica", "Standing at 3.49 metres tall and 7.76 metres wide, the large ___ shows the suffering of people and animals amidst buildings wrenched by violence and chaos.", "mural"], ["U1·Guernica", "___, there's no vivid red colour to show flowing blood.", "Surprisingly"], ["U1·Guernica", "The figures are not drawn realistically, but are done in a style that is Cubist and ___.", "abstract"], ["U1·Guernica", "It is apparent that ___ civilians are being slaughtered.", "innocent"], ["U1·Guernica", "A mother ___ with her mouth wide open, her head tipped back in heart-rending anguish.", "screams"], ["U1·Guernica", "A soldier lies dead on the ground, ___ his broken sword.", "clutching"], ["U1·Guernica", "Three other people are shown in shock and ___.", "agony"], ["U1·Guernica", "Animals, including a tortured horse and a crying bird, are also portrayed as innocent victims of a ___.", "massacre"], ["U1·Guernica", "There is no doubt that the distorted, horrifying images are intended to ___ the viewer.", "shock"], ["U1·Guernica", "This depiction of human grief is a profound statement of the ___ and senselessness of war.", "cruelty"], ["U4·Woodblock Prints", "The ___ of printing in China during the Tang Dynasty led to the development of a new art form.", "invention"], ["U4·Woodblock Prints", "These included both single sheet pictures and ___ in books.", "illustrations"], ["U4·Woodblock Prints", "There were even illustrated ___ on how to paint.", "manuals"], ["U4·Woodblock Prints", "The graphic arts underwent rapid changes to adapt to new political and ___ needs.", "commercial"], ["U4·Woodblock Prints", "Chinese artists incorporated ___ of foreign styles into their work.", "elements"], ["U4·Woodblock Prints", "Artists sought to reinterpret traditional art forms and ___ them to new themes.", "apply"], ["U4·Woodblock Prints", "The gradual ___ of Chinese visual culture had an impact on almost everyone.", "transformation"], ["U5·Chinese Painting", "The Chinese painter uses essentially the same ___ as the calligrapher—brush, ink, and silk or paper.", "materials"], ["U5·Chinese Painting", "The Chinese judge his work by the same ___ they use for the calligrapher.", "criteria"], ["U5·Chinese Painting", "Painting in China is, therefore, essentially a ___ art.", "linear"], ["U5·Chinese Painting", "They focused on using silk or paper to ___ an awareness of the inner life of things.", "transmit"], ["U5·Chinese Painting", "They were not concerned with striving for originality or conveying a sense of reality and three-dimensional ___ through shading and perspective.", "mass"], ["U5·Chinese Painting", "They focused on the rhythmic movement of the ___ itself.", "brush stroke"], ["U8·Van Gogh", "Vincent van Gogh is generally considered the greatest Dutch painter ___ Rembrandt.", "after"], ["U8·Van Gogh", "He turned ___ 800 oil paintings and 600 sketches.", "out"], ["U8·Van Gogh", "In his lifetime only ___ of them was sold.", "one"], ["U8·Van Gogh", "His painting ___ “Sunflower” was auctioned off at 240 million francs.", "entitled"]], "translations": [["U1·艺术的意义", "It is in the visual arts that skill, intellect and emotion fuse in the creative process.", "正是在视觉艺术中，技巧、智力和情感融汇于创作过程之中。"], ["U1·艺术的意义", "Let us look at Michelangelo’s Moses to see how skill, intellect and emotion work together in a work of art.", "让我们看一看米开朗基罗的作品《摩西》，了解一下技巧、智力和情感是如何在艺术作品中共同发挥作用的。"], ["U1·艺术的意义", "There is evidence that all great art requires skill, intellect and emotion.", "已有证据表明一切杰出的艺术都需要技巧、智力和情感。"], ["U1·艺术的意义", "Besides stirring our emotions and appealing to our aesthetic sense, art makes us think.", "除了激发情感和打动审美感官，艺术还让人思考。"], ["U1·艺术的意义", "The power of art to stimulate the intellect reaches its height in Japanese gardens and works of modern conceptual art.", "日式庭院和现代概念艺术作品的艺术启智特征已达极致。"], ["U4·幻想艺术", "Indeed fantasy art and fantasy literature have always been, and still are, inextricably linked.", "的确，幻想艺术和幻想文学过去始终是，而且现在仍然是，紧密相连、密不可分。"], ["U4·幻想艺术", "With the recent rise of “new age” themes, and a vast range of new mediums and areas to explore, fantasy illustration is now one of the most profitable areas in art, and yet is still estranged from other artistic genres.", "受最近“新时代”主题以及各种可探索的新材料与领域影响，幻想插画目前是最为赚钱的艺术领域之一，可它却仍然孤立存在，有别于其他艺术门类。"], ["U4·幻想艺术", "It is still not seen hanging in art galleries, but instead it permeates all aspects of modern commercial culture.", "在美术馆不见它的身影，但是它却渗透于现代商业文化的各个方面。"], ["U4·幻想艺术", "The fantasy genre, including all forms of its expression, has often been undervalued for its role in society.", "幻想艺术，包括其各种表现形式，在社会中所扮演的角色常常被低估。"], ["U5·中国绘画", "Rocks in the foreground create a visual barrier that prevents the viewers from being drawn suddenly into the painting.", "前景岩石造成视觉障碍，免得观者被突然带入画面深处。"], ["U5·中国绘画", "The second and fifth persimmons along the line overlap those at the extremes, one barely and the other notably.", "沿直线排列的第二和第五个柿子与两端的柿子相互重叠，一个若叠若离，另一个相叠紧密。"], ["U5·中国绘画", "The vase in (fig.4) has a blue under-glaze decoration; an under-glaze decoration is molded or incised beneath rather than on top of the glaze.", "图4中的花瓶为青色釉下图案；釉下彩图案刻画于釉彩之下而非釉彩之上。"], ["U5·中国绘画", "During the feudal period of the late Chou dynasty, which was contemporaneous with the Golden Age of Greece, royal metal-works were inlaid with gold, silver, and polished mirrors. Elegant carvings of fine jade were buried with their noble owners.", "相当于希腊黄金时代的周朝末年的封建统治时期，御用金属器物镶嵌着金银和金属抛光镜。精美的玉雕随贵族主人一同下葬。"], ["U5·中国绘画", "On one level it is a realistic representation of bamboo leaves, with the texture gradient providing a powerful illusion of depth. On another level, it is a nonobjective symphony of calligraphic brushstrokes.", "一方面，它真实再现了竹叶，渐变的纹理产生了鲜明的纵深感。另一方面，它又是书法笔触编织成的抽象交响乐章。"]],
+  readingGroups:[{"unit": "U1·The Aesthetic of Rodin", "questions": [["What was Rodin’s job?", "He was a sculptor.", ["He was a painter.", "He was an architect."]], ["Which did Rodin focus on more, monumental expression or character?", "He focused more on individual character and emotion.", ["He focused more on monumental expression.", "He focused equally on decoration and historical scenes."]], ["How did Rodin reveal character? Give examples.", "He used physical details. The man’s tense back in The Kiss shows passion, and the clenched fist in The Thinker shows intense thought.", ["He used bright colours and dramatic backgrounds to show character.", "He mainly used idealized body proportions and decorative details."]], ["What does “fragment” mean in the last paragraph? How did Rodin see these fragments?", "A fragment is a sculpture missing a body part. Rodin saw each fragment as an independent work of art.", ["A fragment is an unfinished sketch. Rodin saw it as a study for a complete statue.", "A fragment is a broken piece of stone. Rodin saw it only as material for restoration."]]]}, {"unit": "U4·What Is Graphic Design", "questions": [["How many forms of graphic design are mentioned in the first paragraph? What are they?", "It gives six examples: a poster, a typed letter, a business logo, a magazine ad, an album cover and a computer printout.", ["It gives four examples: a poster, a logo, a book cover and a website.", "It gives five examples: a poster, a typed letter, a business logo, a magazine ad and a sign."]], ["What are the main media of graphic design?", "Designers use images and typography in print, on film and on screens, as well as on packaging and signs.", ["Designers mainly use painting, sculpture and photography.", "Designers use sound, movement and spoken language as the main media."]], ["Why do graphic designers develop images to represent ideas?", "Images can convey information, moods and emotions at a glance.", ["Images make every design more decorative and complex.", "Images are used because words cannot communicate information."]], ["How do designers use words differently from writers?", "Designers care as much about how words look as about what they mean.", ["Designers focus only on the literal meaning of words.", "Designers avoid typography and use words only as captions."]], ["How do designers usually communicate a client’s message to an audience?", "They combine images and typography and balance the two.", ["They use images alone and remove all typography.", "They mainly use long written explanations."]], ["What is graphic design according to the passage?", "It is a creative process that combines art and technology to communicate ideas.", ["It is a process of making decorative images without a communication purpose.", "It is a technical process focused only on printing and production."]]]}, {"unit": "U5·The Revival of Chinese Painting", "questions": [["Who was Zhao Zhiqian?", "He was a scholar and painter known for painting vines and flowers among rocks. His brushwork influenced Qi Baishi.", ["He was a Shanghai painter known mainly for oil landscapes and Western techniques.", "He was a teacher and art historian who led the revival of literati painting in Beijing."]], ["What were the characteristics of some Shanghai artists’ paintings?", "Their paintings were bold and lively, with heavy ink and strong colours.", ["Their paintings were restrained and delicate, with pale ink and soft colours.", "Their paintings focused on geometric perspective and realistic shading."]], ["Compare and contrast Huang Binhong and Qi Baishi.", "Both renewed traditional Chinese painting. Huang painted expressive landscapes, while Qi used simple, bold strokes to capture the life of flowers, birds, crabs and shrimp.", ["Both mainly adopted Western oil-painting methods, but Huang painted portraits while Qi painted architecture.", "Huang focused on flowers and insects, while Qi was best known for monumental landscapes."]], ["Why did Westernization have a limited impact on traditional Chinese art in the first half of the twentieth century?", "The tradition was strong, and educated amateurs kept painting separate from their careers. They trusted their own culture and borrowed selectively from Western art.", ["Western art was inaccessible in China, so traditional artists had no chance to encounter it.", "The government prohibited artists from studying Western art and design."]]]}, {"unit": "U8·The Life of Vincent van Gogh", "questions": [["Why did Van Gogh prefer to paint at night when he was in the asylum?", "He felt that the night was more alive and more colourful than the day.", ["He could not see the landscape clearly during the day.", "He preferred night because the asylum allowed him to work only after dark."]], ["How did Van Gogh represent the scene outside his asylum window?", "He combined observation with memory and imagination. He painted the sky in swirling waves and added a Dutch church spire.", ["He copied the scene realistically, using careful perspective and smooth shading.", "He painted only the stars and left out the village and church."]], ["What role does the cypress tree play in the painting?", "It links the earth and sky like a flame. It also suggests death as a path to heaven.", ["It separates the village from the sky and represents the passage of time.", "It symbolizes the growth of the village and the arrival of spring."]], ["What do you think of Van Gogh as an artist and as a man?", "As an artist, he used colour and movement to express deep feelings. As a person, he was sensitive and found hope in the night sky.", ["As an artist, he preferred strict realism. As a person, he avoided expressing emotion.", "As an artist, he focused on decorative patterns. As a person, he was indifferent to nature."]]]}]};
+const $ = id => document.getElementById(id);
+let round=1, deck=[], index=0, correct=0, answered=0, locked=false, subIndex=0;
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function makeQuestions(){
+  const q=[];
+  BANK.vocab.forEach(([unit,sentence,answer],i)=>q.push({kind:'choice',unit,category:'选词填空',sentence,answer,id:'v'+i,source:BANK.vocab.map(x=>x[2])}));
+  BANK.cloze.forEach(([unit,sentence,answer],i)=>q.push({kind:'choice',unit,category:'完形填空',sentence,answer,id:'c'+i,source:BANK.cloze.map(x=>x[2])}));
+  BANK.translations.forEach(([unit,original,answer],i)=>q.push({kind:'translation',unit,category:'英译汉',original,answer,id:'t'+i}));
+  BANK.readingGroups.forEach((group,i)=>q.push({kind:'reading',unit:group.unit,category:'课文问答',questions:group.questions,id:'r'+i}));
+  return shuffle(q);
+}
+function startRound(){
+  deck=makeQuestions();index=0;correct=0;answered=0;locked=false;subIndex=0;
+  $('quizCard').classList.remove('hide');$('endScreen').style.display='none';
+  render();
+}
+function updateStats(){
+  $('progressText').textContent=index+' / '+deck.length;
+  $('correctText').textContent=correct;
+  $('rateText').textContent=answered?Math.round(correct/answered*100)+'%':'—';
+  $('progressBar').style.width=(index/deck.length*100)+'%';
+}
+function render(){
+  if(index>=deck.length){finish();return}
+  locked=false;let q=deck[index];
+  $('counter').textContent='题目 '+(index+1)+' / '+deck.length;
+  $('typeTag').textContent=q.category+' · '+q.unit;
+  $('translationArea').classList.toggle('hide',q.kind!=='translation');
+  $('choiceArea').classList.toggle('hide',q.kind==='translation');
+  if(q.kind==='choice'){
+    $('prompt').innerHTML=q.sentence.replace('___','<span class="blank">______</span>');
+    $('feedback').className='feedback';$('feedback').textContent='';
+    const pool=[q.answer,...shuffle([...new Set([...BANK.vocab,...BANK.cloze].map(x=>x[2]).filter(x=>x.toLowerCase()!==q.answer.toLowerCase()))]).slice(0,2)];
+    const opts=shuffle(pool);
+    $('options').innerHTML='';
+    opts.forEach((opt,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'.  '+opt;b.onclick=()=>choose(opt,q,b);$('options').appendChild(b)});
+  }else if(q.kind==='reading'){
+    const item=q.questions[subIndex];
+    $('counter').textContent='课文组 '+(index+1)+' / '+deck.length+' · 问题 '+(subIndex+1)+' / '+q.questions.length;
+    $('prompt').textContent=item[0];
+    $('feedback').className='feedback';$('feedback').textContent='';
+    const opts=shuffle([item[1],...item[2]]);
+    $('options').innerHTML='';
+    opts.forEach((opt,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'.  '+opt;b.onclick=()=>choose(opt,q,b);$('options').appendChild(b)});
+  }else{
+    $('original').textContent=q.original;$('translationInput').value='';
+    $('translationAnswer').className='answer';$('translationAnswer').textContent='';
+    $('showAnswer').textContent='查看答案';$('nextTranslation').textContent='不会，查看答案';
+  }
+  updateStats();
+}
+function choose(opt,q,button){
+  if(locked)return;locked=true;answered++;
+  const buttons=[...$('options').children];
+  let answer=q.kind==='reading'?q.questions[subIndex][1]:q.answer;
+  if(opt.toLowerCase()===answer.toLowerCase()){
+    correct++;button.classList.add('correct');
+    $('feedback').className='feedback good';$('feedback').textContent='回答正确。';
+  }else{
+    button.classList.add('wrong');
+    buttons.forEach(b=>{if(b.textContent.slice(4).toLowerCase()===answer.toLowerCase())b.classList.add('correct')});
+    $('feedback').className='feedback bad';$('feedback').textContent='回答错误。正确答案：'+answer;
+  }
+  buttons.forEach(b=>b.disabled=true);updateStats();
+  setTimeout(()=>{
+    if(q.kind==='reading' && subIndex<q.questions.length-1){subIndex++;render();}
+    else{index++;subIndex=0;render();}
+  },1050);
+}
+function revealTranslation(){
+  let q=deck[index];
+  $('translationAnswer').textContent='参考译文：'+q.answer;
+  $('translationAnswer').classList.add('show');
+  $('showAnswer').textContent='下一题';
+  $('nextTranslation').textContent='下一题';
+  locked=true;
+}
+function nextTranslation(){
+  if(!locked){revealTranslation();return;}
+  index++;render();
+}
+function finish(){
+  $('quizCard').classList.add('hide');$('endScreen').style.display='block';
+  const rate=answered?Math.round(correct/answered*100):0;
+  $('finalRate').textContent=rate+'%';
+  $('finalSummary').textContent='本轮共 '+deck.length+' 个题组/题目，包含 '+deck.filter(q=>q.kind==='reading').length+' 组课文问答。选择题与课文问答共答对 '+correct+' / '+answered+' 小题；英译汉可查看参考译文。';
+  $('progressText').textContent=deck.length+' / '+deck.length;$('progressBar').style.width='100%';
+}
+$('showAnswer').onclick=()=>{if(locked){index++;render();}else{revealTranslation();}};
+$('nextTranslation').onclick=nextTranslation;
+$('nextRound').onclick=()=>{round++;startRound()};
+startRound();
+</script>
+</body></html>
